@@ -36,6 +36,7 @@ pub(super) struct Profile {
     pub(super) id: u16,
     pub name: &'static str,
     wiring: Option<BoardWiring>,
+    headers: &'static [Option<&'static str>],
     registers: &'static [(u8, u8, u8)],
     inputs: Inputs,
     banked: bool,
@@ -84,6 +85,7 @@ pub(super) fn profile(id: u16) -> Option<Profile> {
         id,
         name,
         wiring: None,
+        headers: &[],
         registers: if matches!(inputs, Inputs::It8625 | Inputs::It8665) {
             &ALTERNATE_FANS
         } else {
@@ -101,6 +103,7 @@ pub(super) fn companion(id: u16) -> Option<Profile> {
         id,
         name: "IT87952E",
         wiring: None,
+        headers: &[],
         registers: &FANS[..3],
         inputs: Inputs::Three,
         banked: false,
@@ -115,7 +118,10 @@ impl Profile {
                 it87::Wiring::detect(self.id).map(BoardWiring::It87)
             }
             0x8655 | 0x8665 => asus_ite::detect(self.id).map(BoardWiring::Asus),
-            _ => gigabyte::detect(self.name).map(BoardWiring::Gigabyte),
+            _ => {
+                self.headers = gigabyte::detect_headers(self.name);
+                gigabyte::detect(self.name).map(BoardWiring::Gigabyte)
+            }
         };
     }
 
@@ -258,6 +264,7 @@ impl Profile {
             pins &= !0x20;
         }
         let mut result = Readings::default();
+        result.headers[..self.headers.len()].copy_from_slice(self.headers);
         for (index, &(low, high, enable)) in self.registers.iter().enumerate() {
             if pins & (1 << index) == 0 || (enable != 0 && modes & enable == 0) {
                 continue;
@@ -352,6 +359,35 @@ mod tests {
         );
         assert!(io.writes.borrow().is_empty());
         assert!(companion(0x8733).is_none() && profile(0x8695).is_none());
+    }
+
+    #[test]
+    fn x870e_aorus_pro_x3d_names_its_headers_on_both_chips() {
+        let read = |mut chip: Profile| {
+            chip.pins = 7;
+            let io = BankedIo::new(BANK, 0, |reg| {
+                Some(match reg {
+                    0x58 => 0x90,
+                    0x0c | 0x13 => 0x77,
+                    _ => 0xff,
+                })
+            });
+            assert!(chip.read(&io).unwrap().headers.iter().all(Option::is_none));
+            let vendor = "Gigabyte Technology Co., Ltd.";
+            chip.headers = gigabyte::lookup_headers(chip.name, vendor, "X870E AORUS PRO X3D");
+            chip.read(&io).unwrap()
+        };
+        let main = read(profile(0x8696).unwrap());
+        assert_eq!(main.fans[..6], [Some(0.); 6]);
+        assert_eq!(
+            main.headers[..6],
+            [None, None, Some("SYS_FAN2"), Some("SYS_FAN3"), None, None]
+        );
+        let second = read(companion(0x8695).unwrap());
+        assert_eq!(
+            second.headers[..4],
+            [Some("FAN5_PUMP"), Some("FAN6_PUMP"), Some("SYS_FAN4"), None]
+        );
     }
 
     #[test]

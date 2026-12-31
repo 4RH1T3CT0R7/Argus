@@ -78,6 +78,31 @@ pub(in super::super) fn lookup(chip: &str, vendor: &str, product: &str) -> Optio
     })
 }
 
+pub(in super::super) fn detect_headers(chip: &str) -> &'static [Option<&'static str>] {
+    identity().map_or(&[], |(vendor, product)| {
+        lookup_headers(chip, &vendor, &product)
+    })
+}
+
+/// Header names in the order of the chip's fan inputs, for the exact model
+/// only. An input without a confirmed name keeps its number.
+pub(in super::super) fn lookup_headers(
+    chip: &str,
+    vendor: &str,
+    product: &str,
+) -> &'static [Option<&'static str>] {
+    if !is_vendor(vendor) || !product.trim().eq_ignore_ascii_case("X870E AORUS PRO X3D") {
+        return &[];
+    }
+    // Sensor table in the board's BIOS, F6 and F7. Only FAN6_PUMP is also
+    // confirmed with a running fan.
+    match chip {
+        "IT8696E" => &[None, None, Some("SYS_FAN2"), Some("SYS_FAN3")],
+        "IT87952E" => &[Some("FAN5_PUMP"), Some("FAN6_PUMP"), Some("SYS_FAN4")],
+        _ => &[],
+    }
+}
+
 impl Wiring {
     pub(in super::super) fn metrics(
         &self,
@@ -152,6 +177,23 @@ mod tests {
         assert!(lookup("IT8688E", VENDOR, product).is_none());
         assert!(lookup("IT8686E", "Other", product).is_none());
         assert!(lookup("IT8686E", VENDOR, "B450M S2H V2").is_none());
+    }
+
+    #[test]
+    fn fan_headers_belong_to_one_exact_board() {
+        let board = "X870E AORUS PRO X3D";
+        assert!(!lookup_headers("IT8696E", VENDOR, " x870e aorus pro x3d ").is_empty());
+        for (chip, vendor, product) in [
+            ("IT8689E", VENDOR, board),
+            ("IT87952E", "Other", board),
+            ("IT87952E", VENDOR, "X870E AORUS PRO X3D ICE"),
+            ("IT8696E", VENDOR, "X870E AORUS PRO"),
+        ] {
+            assert!(
+                lookup_headers(chip, vendor, product).is_empty(),
+                "{chip} {product}"
+            );
+        }
     }
 
     #[test]

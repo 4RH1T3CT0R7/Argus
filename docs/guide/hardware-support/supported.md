@@ -131,7 +131,7 @@ NCT668x 系列按固件启用的通道读取。已识别的固件来自微星、
 | Z790 Taichi、Z790 Taichi Carrara、Z790 Taichi Lite | NCT6686D、NCT5585D | CPU 风扇、机箱风扇 3、5、6 |
 | Z790 Nova WiFi | NCT6796D-E、NCT5585D | CPU 风扇、供电风扇和 MOS 风扇 |
 
-部分技嘉主板除 ITE 主芯片外还有一颗 IT87952E，可读取最多 3 路风扇，从风扇 17 开始编号。例如 X870E AORUS PRO X3D 的 `FAN6_PUMP` 显示为风扇 18。
+部分技嘉主板除 ITE 主芯片外还有一颗 IT87952E，可读取最多 3 路风扇，从风扇 17 开始编号。X870E AORUS PRO X3D 的风扇 3、4、17、18、19 依次标注 `SYS_FAN2`、`SYS_FAN3`、`FAN5_PUMP`、`FAN6_PUMP` 和 `SYS_FAN4`。
 
 ### 主板电压与温度
 

@@ -78,7 +78,8 @@ fn detect_ite(primary: u16) -> Option<Chip> {
     if !module.call(b"ioctl_select_slot", &[1], &mut []) {
         return None;
     }
-    let (base, profile) = ite_session(&module, primary)?;
+    let (base, mut profile) = ite_session(&module, primary)?;
+    profile.detect_wiring();
     Some(Chip {
         module,
         port: PORT,

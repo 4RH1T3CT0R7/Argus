@@ -354,6 +354,16 @@ Linux 的客户 ID 表以外，另有两个编号须同时匹配 NCT6686D 和完
 
 主板温度取第 0 组的 `29h`，供电与芯片组温度按板型取 `2Ah`、`2Dh` 或 `2Eh`。后两路按 [Linux it87 的输入选择位](https://github.com/torvalds/linux/blob/ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7/drivers/hwmon/it87.c#L3820-L3837)核对 `77h`，排除用作电压输入的通道。Intel 芯片组直接读数有效时覆盖主板提供的同一项。接线表的来源与复核方法见[核对技嘉主板接线](../../development/hardware-support.md#核对技嘉主板接线)。
 
+X870E AORUS PRO X3D 的以下接口名取自该主板 BIOS 的传感器表，用 [check-names 脚本](https://github.com/gameshack/mainboard-hw-tools/tree/196c4ca4da378d87f54ffcb79d2812b3c84b3a2c/check-names)读取。[F6 的读取结果](https://github.com/gameshack/mainboard-hw-tools/blob/196c4ca4da378d87f54ffcb79d2812b3c84b3a2c/check-names/inputs/gigabyte/8-am5.csv#L3581-L3594)与 [F7](https://mb.download.gigabyte.com/FileList/BIOS/mb_bios_x870e-aorus-pro-x3d_8agnr007_f7.zip) 一致。接口名只用于这一完整型号，其他型号和未列出的输入沿用编号。输入从 0 起算，风扇编号为界面显示的编号，即通道 ID 加 1。
+
+| 芯片 | 输入 | 风扇编号 | 接口 | 依据 |
+| --- | --- | --- | --- | --- |
+| IT8696E | 2 | 3 | `SYS_FAN2` | BIOS |
+| IT8696E | 3 | 4 | `SYS_FAN3` | BIOS |
+| IT87952E | 0 | 17 | `FAN5_PUMP` | BIOS |
+| IT87952E | 1 | 18 | `FAN6_PUMP` | BIOS 和[实测转速](https://github.com/Ray-lea/Argus/pull/1150#issuecomment-8253264494) |
+| IT87952E | 2 | 19 | `SYS_FAN4` | BIOS |
+
 ## 原始表采样
 
 `SmuTableSample {}` 返回尚无布局的 SMU 表，供用户核对后附入[硬件适配报告](../../guide/hardware-support.md)。请求不带参数，只在用户打开报告或单击**重新采样**时发出，授权检查与其他传感器请求相同。
