@@ -573,6 +573,8 @@
     "gateway": "默认网关",
     "dns": "DNS 服务器",
     "mac": "物理地址",
+    "ipConfig": "IP 配置",
+    "noIpConfig": "Windows 未提供此适配器的 IP 配置信息。",
     "copyIpv4": "复制 IPv4 地址",
     "copySubnetMask": "复制子网掩码",
     "copyIpv6": "复制 IPv6 地址",

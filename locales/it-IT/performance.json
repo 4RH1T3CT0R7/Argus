@@ -593,6 +593,8 @@
     "gateway": "Gateway predefinito",
     "dns": "Server DNS",
     "mac": "Indirizzo fisico",
+    "ipConfig": "Configurazione IP",
+    "noIpConfig": "Windows non fornisce la configurazione IP di questa scheda.",
     "copyIpv4": "Copia indirizzo IPv4",
     "copySubnetMask": "Copia subnet mask",
     "copyIpv6": "Copia indirizzo IPv6",

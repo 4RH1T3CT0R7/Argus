@@ -573,6 +573,8 @@
     "gateway": "기본 게이트웨이",
     "dns": "DNS 서버",
     "mac": "물리적 주소",
+    "ipConfig": "IP 구성",
+    "noIpConfig": "Windows에서 이 어댑터의 IP 구성을 제공하지 않습니다.",
     "copyIpv4": "IPv4 주소 복사",
     "copySubnetMask": "서브넷 마스크 복사",
     "copyIpv6": "IPv6 주소 복사",

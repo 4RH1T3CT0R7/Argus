@@ -585,6 +585,8 @@
     "gateway": "Varsayılan ağ geçidi",
     "dns": "DNS sunucuları",
     "mac": "Fiziksel adres",
+    "ipConfig": "IP yapılandırması",
+    "noIpConfig": "Windows bu bağdaştırıcı için IP yapılandırması sağlamıyor.",
     "copyIpv4": "IPv4 adresini kopyala",
     "copySubnetMask": "Alt ağ maskesini kopyala",
     "copyIpv6": "IPv6 adresini kopyala",

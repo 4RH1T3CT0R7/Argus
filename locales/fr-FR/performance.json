@@ -593,6 +593,8 @@
     "gateway": "Passerelle par défaut",
     "dns": "Serveurs DNS",
     "mac": "Adresse physique",
+    "ipConfig": "Configuration IP",
+    "noIpConfig": "Windows ne fournit aucune configuration IP pour cet adaptateur.",
     "copyIpv4": "Copier l’adresse IPv4",
     "copySubnetMask": "Copier le masque de sous-réseau",
     "copyIpv6": "Copier l’adresse IPv6",

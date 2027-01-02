@@ -583,6 +583,8 @@
     "gateway": "デフォルトゲートウェイ",
     "dns": "DNSサーバー",
     "mac": "物理アドレス",
+    "ipConfig": "IP 構成",
+    "noIpConfig": "このアダプターの IP 構成は Windows から提供されていません。",
     "copyIpv4": "IPv4アドレスをコピー",
     "copySubnetMask": "サブネットマスクをコピー",
     "copyIpv6": "IPv6アドレスをコピー",

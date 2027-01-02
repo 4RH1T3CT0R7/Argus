@@ -593,6 +593,8 @@
     "gateway": "Puerta de enlace predeterminada",
     "dns": "Servidores DNS",
     "mac": "Dirección física",
+    "ipConfig": "Configuración IP",
+    "noIpConfig": "Windows no proporciona la configuración IP de este adaptador.",
     "copyIpv4": "Copiar dirección IPv4",
     "copySubnetMask": "Copiar máscara de subred",
     "copyIpv6": "Copiar dirección IPv6",

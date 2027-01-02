@@ -589,6 +589,8 @@
     "gateway": "שער ברירת מחדל",
     "dns": "שרתי DNS",
     "mac": "כתובת פיזית",
+    "ipConfig": "תצורת IP",
+    "noIpConfig": "Windows אינו מספק את תצורת ה-IP של מתאם זה.",
     "copyIpv4": "העתק כתובת IPv4",
     "copySubnetMask": "העתק מסיכת רשת משנה",
     "copyIpv6": "העתק כתובת IPv6",

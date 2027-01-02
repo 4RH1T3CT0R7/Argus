@@ -601,6 +601,8 @@
     "gateway": "البوابة الافتراضية",
     "dns": "خوادم DNS",
     "mac": "العنوان الفعلي",
+    "ipConfig": "تكوين IP",
+    "noIpConfig": "لا يوفّر Windows تكوين IP لهذا المحوّل.",
     "copyIpv4": "نسخ عنوان IPv4",
     "copySubnetMask": "نسخ قناع الشبكة الفرعية",
     "copyIpv6": "نسخ عنوان IPv6",

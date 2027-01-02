@@ -585,6 +585,8 @@
     "gateway": "Default gateway",
     "dns": "DNS servers",
     "mac": "Physical address",
+    "ipConfig": "IP configuration",
+    "noIpConfig": "Windows provides no IP configuration for this adapter.",
     "copyIpv4": "Copy IPv4 address",
     "copySubnetMask": "Copy subnet mask",
     "copyIpv6": "Copy IPv6 address",

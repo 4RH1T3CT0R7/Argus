@@ -1,4 +1,4 @@
-//! Network adapter performance view and copyable IP/MAC address lists.
+//! Network adapter performance view and copyable address lists.
 use super::super::super::*;
 use super::super::section_rail::folding;
 use super::{Device, MAIN_MIN, missing, split};
@@ -20,9 +20,11 @@ const REVEAL_STAGGER_MOST: u64 = 120;
 const REVEAL_SLIDE: f32 = 4.;
 
 #[derive(Clone, Copy)]
-struct AddressCopy {
-    action: &'static str,
-    what: &'static str,
+pub(super) struct AddressCopy {
+    /// The button's name.
+    pub(super) action: &'static str,
+    /// What the notice says was copied.
+    pub(super) what: &'static str,
 }
 
 /// The heights of an address and its mask as last laid out, zero before: a
@@ -189,7 +191,7 @@ impl Desktop {
     /// The addresses of one kind, a button beside each to copy it. Those past
     /// the first three fold behind a toggle, and every IPv6 address is masked
     /// until asked for.
-    fn addresses(
+    pub(super) fn addresses(
         &self,
         id: String,
         list: Vec<String>,
@@ -239,6 +241,7 @@ impl Desktop {
             Button::new(id.clone())
                 .relative()
                 .self_start()
+                .max_w_full()
                 .flex()
                 .items_center()
                 .gap_1()
@@ -248,7 +251,7 @@ impl Desktop {
                 .text_color(p.accent)
                 .cursor_pointer()
                 .accessibility_label(text.clone())
-                .child(text)
+                .child(div().min_w_0().child(text))
                 .child(self.icon_probe(id))
                 .on_click(move |_, _, cx| {
                     on.update(cx, |on, _| *on = !*on);
@@ -300,6 +303,15 @@ impl Desktop {
             return Vec::new();
         };
         let info = &nic.info;
+        let page = self.hardware_page("nicPage");
+        let head = self.perf_head(
+            device.title.clone(),
+            Some(device.model.clone()),
+            Some(self.hardware_tabs("nicPage", page, cx)),
+        );
+        if page == DevicePage::Details {
+            return vec![head, self.nic_details(info, window, cx)];
+        }
         let prefix = format!("hardware.nics.{}", device.index);
         let bits = self.net_bits();
         let rate_stat = |key: &str, bytes: f64| {
@@ -357,29 +369,11 @@ impl Desktop {
             "performance.network.copyIpv4",
             "performance.network.copied.ipv4",
         );
-        let subnet_mask = list(
-            "mask",
-            &info.addresses.subnet_masks,
-            "performance.network.copySubnetMask",
-            "performance.network.copied.subnetMask",
-        );
         let ipv6 = list(
             "ipv6",
             &info.addresses.ipv6,
             "performance.network.copyIpv6",
             "performance.network.copied.ipv6",
-        );
-        let gateway = list(
-            "gateway",
-            &info.addresses.gateways,
-            "performance.network.copyGateway",
-            "performance.network.copied.gateway",
-        );
-        let dns = list(
-            "dns",
-            &info.addresses.dns,
-            "performance.network.copyDns",
-            "performance.network.copied.dns",
         );
         let mac = match info.mac.as_deref().filter(|mac| !mac.is_empty()) {
             Some(mac) => self.copyable_address(
@@ -406,14 +400,11 @@ impl Desktop {
         rows.extend(link_rows);
         rows.extend([
             (label("performance.network.ipv4"), ipv4),
-            (label("performance.network.subnetMask"), subnet_mask),
             (label("performance.network.ipv6"), ipv6),
-            (label("performance.network.gateway"), gateway),
-            (label("performance.network.dns"), dns),
             (label("performance.network.mac"), mac),
         ]);
         vec![
-            self.perf_head(device.title.clone(), Some(device.model.clone()), None),
+            head,
             self.chart_view(
                 "network-throughput",
                 &[

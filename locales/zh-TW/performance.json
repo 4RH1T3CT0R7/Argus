@@ -573,6 +573,8 @@
     "gateway": "預設閘道",
     "dns": "DNS 伺服器",
     "mac": "實體位址",
+    "ipConfig": "IP 設定",
+    "noIpConfig": "Windows 未提供此介面卡的 IP 設定資訊。",
     "copyIpv4": "複製 IPv4 位址",
     "copySubnetMask": "複製子網路遮罩",
     "copyIpv6": "複製 IPv6 位址",
